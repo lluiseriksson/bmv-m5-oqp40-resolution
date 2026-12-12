@@ -1,0 +1,42 @@
+name: Quadruple Verification CI
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+
+jobs:
+  python-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: pip install mpmath pytest
+      - name: Pillar 1 - Zero-float exact-Q/Z verifier (AST_AUDIT=(0,0,0))
+        run: python3 verify_zero_float.py
+      - name: Pillar 2 - 50-digit mpmath complex matrix verifier
+        run: python3 verify_mpmath_50digit.py
+      - name: Pillar 3 - Pytest -W error suite
+        run: pytest -W error tests/
+
+  lean-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Pillar 4 - Standalone Init-only Lean 4.36.0 build & axiom audit
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean BMVm5OQP40/AuditAxioms.lean | tee axioms.log
+          if grep -E "sorryAx|Classical\.choice|Lean\.ofReduceBool|Lean\.trustCompiler" axioms.log; then
+            echo "FORBIDDEN AXIOM DETECTED!"
+            exit 1
+          fi

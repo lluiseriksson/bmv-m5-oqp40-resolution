@@ -1,0 +1,642 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!65!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ReOp}{Re}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\vecop}{vec}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Cplus}{\mathbb{C}_+}
+
+\title{\textbf{Tensor--Hadamard Schur-Slice Proofs of H\"agele's $E_{5,5}$, $E_{1,5}$, $E_{2,5}$ and Complete All-Dimension Resolution of Open Quantum Problem~40 for $n+m \le 10$}}
+
+\author{Llu\'is Eriksson\\[4pt]
+\small Eriksson Lab --- Independent Mathematical Research}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For positive semidefinite matrices $A, B \in M_d(\C)$ ($A, B \succeq 0$), let
+$A_{n,m}(A,B)$ denote the normalized trace $\binom{n+m}{m}^{-1} [t^n s^m]\Tr((tA+sB)^{n+m})$, the average trace of all words containing $n$ factors $A$ and $m$ factors $B$. Open Quantum Problem~40 asks whether the refined Bessis--Moussa--Villani lower bound $A_{n,m}(e^\alpha, e^\beta) \ge \Tr e^{n\alpha+m\beta}$ ($L_{n,m}$) holds in every dimension $d\ge 1$, while H\"agele's strengthened trace conjecture $A_{n,m}(A,B) \ge \Tr\bigl((A^{n/m}B)^m\bigr)$ ($E_{n,m}$) implies $L_{n,m}$ via the Araki--Lieb--Thirring inequality. In March 2026, Cha and Lee (\texttt{arXiv:2603.19927}) disproved the \emph{upper} bound of Open Quantum Problem~40 at $(n,m)=(5,5)$ in dimension $d=3$; in October 2026, H\"agele (\texttt{arXiv:2611.00129}) established $L_{n,m}$ only for $\min(n,m)\le 2$ (all $d\ge 1$) and $n+m\le 7$ in dimension $d\le 3$. Subsequent companion works resolved $m=4$ for $n\le 4$ (all Hermitian $B=B^*$) and $m=3$ for $n\in\{1,\dots,9,12,15,18\}$ (all $d\ge 1$), leaving $m\ge 5$ completely open even for $d=3$ and leaving $L_{4,5}$, $L_{4,6}$, and $L_{5,5}$ unresolved in general dimension.
+
+We bridge the odd-$m$ barrier to $m=5$ and complete Open Quantum Problem~40 for \emph{every pair $(n,m)$ with $n+m\le 10$ in every dimension $d\ge 1$} (45/45 pairs, and trace-class positive operators on any separable Hilbert space). Our five main results are:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Universal Tensor--Hadamard Schur-Slice Reduction (Odd $m = 2\ell+1$):} Anchoring one vertex $i_m=k$ of the $m$-cycle expresses the $d^\ell \times d^\ell$ folded tensor $\mathbf{T}^{(k)}$ of $B$-entries as a Hadamard product of $\ell+1$ positive semidefinite matrices, whence $\mathbf{T}^{(k)} \succeq 0$ for all $B\succeq 0$ and all $d\ge 1$. At $m=5$, any symmetric PSD kernel $M_z((x_1,x_2),(x_4,x_3)) \succeq 0$ on $\R_{>0}^2\times\R_{>0}^2$ whose $5$-cyclic sum equals $5\binom{n+4}{4}\Delta_{n,5}$ certifies $E_{n,5}$ unconditionally for every $d\ge 1$.
+  \item \textbf{First All-Dimension $m=5$ Theorems ($E_{5,5}$, $E_{1,5}$, $E_{2,5}$):} Using the complete-graph $K_5$ denominator $P_{\mathrm{all}}=\prod_{1\le a<b\le 5}(x_a+x_b)$ to assemble a four-block double-Cauchy kernel $(K_{00},K_{10},K_{01},K_{11})$, we construct exact-$\Q$ strictly positive-definite Gram certificates proving $E_{5,5}$ (hence $L_{5,5}$, the exact Cha--Lee parameter), $E_{1,5}$, and $E_{2,5}$ for all $A,B\succeq 0$ and all $d\ge 1$.
+  \item \textbf{Fixed-Ansatz Farkas Obstruction for $P_{\mathrm{cyc}}$ at $m=5$:} Exact-integer Farkas dual certificates ($y^\top b = -15150 < 0$ for $E_{5,5}$ and $y^\top b = -696 < 0$ for $E_{1,5}$, with strictly PD dual blocks) prove that the natural two-block cyclic pentagon ansatz with denominator $P_{\mathrm{cyc}}=\prod_{\mathrm{cyc}}(x_i+x_{i+1})$ is strictly infeasible, motivating the promotion to $P_{\mathrm{all}}$ which supplies the missing arm chord $(x_2+z)$ and cross-arm Cauchy chord $(x_1+x_4)$.
+  \item \textbf{Completion of Open Quantum Problem~40 for All $n+m\le 10$ ($E_{5,4}$, $E_{6,4}$):} Exploiting $x\leftrightarrow z$ symmetry decoupling and double vanishing $\phi(1,1,1)=\phi(1,-1,1)=0$ at even root order $r$, we construct pure-polynomial exact-$\Q$ sum-of-squares certificates proving $E_{5,4}$ (hence $L_{5,4}\Leftrightarrow L_{4,5}$) and $E_{6,4}$ (hence $L_{6,4}\Leftrightarrow L_{4,6}$) for \emph{all indefinite Hermitian $B=B^*$} and all $d\ge 1$. Combined with H\"agele \cite{Hagele2026}, our companion preprints \cite{Eriksson2026m4,Eriksson2026m3}, and $E_{5,5}$, every instance of $L_{n,m}$ with $n+m\le 10$ is unconditionally established in every dimension $d\ge 1$.
+  \item \textbf{Complete Equality Characterization and Explicit Rational Commutator Stability:} From the $2$D Laplace representation of the strictly PD double-Cauchy block $K_{11}$ (whose Gr\"obner basis on $\R_{>0}^3$ is $\{x-z,y-z\}$), we prove $A_{n,5}(A,B)=\Tr((A^{n/5}B)^5) \iff [A,B]=0$ for $n\in\{1,2,5\}$ and all $A\succ 0, B\succeq 0$. For $E_{6,4}$ and $E_{5,4}$ and \emph{every indefinite Hermitian $B=B^*$}, we prove explicit rational commutator lower bounds with certificate-optimal diagonal constants $c_{6,4}=\frac{1}{63}$ and $c_{5,4}=\frac{1491143}{30034032} > \frac{1}{21}$, yielding $A_{n,4}(A,B)=\Tr((A^{n/4}B)^4)\iff [A,B]=0$. For $E_{5,5}$, we also derive the exact shift expansion $B=\lambda I+H$ and certify $\Psi_4(A,H)\ge 0$ for all indefinite Hermitian $H=H^*$.
+\end{enumerate}
+All seven exact rational/integer certificates are independently verified by (i) a pure-stdlib zero-float Python verifier (\texttt{AST\_AUDIT=(0,0,0)}), (ii) a $50$-digit \texttt{mpmath} complex matrix verifier (relative error $\le 6.63\times 10^{-49}$), (iii) \texttt{pytest -W error} (12/12 passing), and (iv) a standalone \texttt{Init}-only Lean~4.36.0 library (\texttt{-DwarningAsError=true}, $38$ theorems, axioms strictly within \{\texttt{propext}, \texttt{Quot.sound}\}, zero \texttt{Classical.choice}, zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}), which kernel-verifies \emph{all $23/23$ strictly PD Gram matrices} and \emph{all $11{,}668$ monomials of all six polynomial identities} ($E_{5,5}, E_{1,5}, E_{2,5}, E_{5,4}, E_{6,4}, \Psi_4$). Full artifacts are archived at \url{https://github.com/lluiseriksson/bmv-m5-oqp40-resolution}.
+\end{abstract}
+
+\section{Introduction and December 2026 Frontier}\label{sec:intro}
+
+The Bessis--Moussa--Villani (BMV) conjecture \cite{BMV1975}, reformulated by Lieb and Seiringer \cite{LiebSeiringer2004} as the non-negativity of the trace $\Tr S_{p,m}(A,B)$ of the sum of all $\binom{p}{m}$ matrix words with $p-m$ letters $A\succeq 0$ and $m$ letters $B\succeq 0$, was settled unconditionally by Stahl \cite{Stahl2013} after partial algebraic advances \cite{Hagele2007,Hillar2007,KlepSchweighofer2008,Burgdorf2011}. In Open Quantum Problem~40 \cite{OQP40}, H\"agele proposed a quantitative refinement interpolating between the Golden--Thompson inequality \cite{Golden1965,Thompson1965} and Stahl's theorem: setting
+\[
+  A_{n,m}(A,B) \;:=\; \binom{n+m}{m}^{-1} \Tr S_{n+m,m}(A,B)
+  \;=\; \binom{n+m}{m}^{-1} [t^n s^m]\Tr\bigl((tA+sB)^{n+m}\bigr),
+\]
+the conjectured bounds for Hermitian $\alpha,\beta \in M_d(\C)$ read
+\begin{equation}\label{eq:oqp40}
+  \Tr e^{n\alpha+m\beta} \;\le\; A_{n,m}(e^\alpha, e^\beta) \;\le\; \Tr(e^{n\alpha}e^{m\beta}).
+\end{equation}
+Notice that the lower bound
+\begin{equation}\label{eq:Lnm}
+  A_{n,m}(e^\alpha, e^\beta) \;\ge\; \Tr e^{n\alpha+m\beta} \qquad (L_{n,m})
+\end{equation}
+is symmetric in $(n,m)$ via $\alpha\leftrightarrow\beta$: $L_{n,m}\Leftrightarrow L_{m,n}$. In March 2026, Cha and Lee \cite{ChaLee2026} disproved the \emph{upper} bound in \eqref{eq:oqp40} by constructing $3\times 3$ counterexamples at $(n,m)=(5,5)$ (see also \cite{Hagele2026}). The lower bound $L_{n,m}$ remains the central open component of Open Quantum Problem~40.
+
+In October 2026, H\"agele \cite{Hagele2026} introduced the strengthened matrix trace inequality
+\begin{equation}\label{eq:Enm}
+  A_{n,m}(A,B) \;\ge\; \Tr\!\bigl((A^{n/m}B)^m\bigr) \qquad \forall\, A,B\succeq 0,\;\forall\, d\ge 1 \qquad (E_{n,m}),
+\end{equation}
+which implies $L_{n,m}$ immediately upon setting $A=e^\alpha$, $B=e^\beta$ and applying the Araki--Lieb--Thirring inequality \cite{LiebThirring1976,Araki1990}:
+\[
+  \Tr e^{n\alpha+m\beta} \;=\; \Tr\!\bigl((e^{(n/m)\alpha+\beta})^m\bigr)
+  \;\le\; \Tr\!\bigl((e^{(n/m)\alpha} e^\beta)^m\bigr)
+  \;\le\; A_{n,m}(e^\alpha, e^\beta).
+\]
+H\"agele \cite{Hagele2026} proved $E_{n,m}$ (and hence $L_{n,m}$) for all $\min(n,m)\le 2$ in every dimension $d\ge 1$, and proved $E_{3,3}$ and $E_{4,3}$ \emph{only} in dimension $d\le 3$ via computer-assisted Bernstein-box subdivisions, thereby establishing $L_{n,m}$ for $n+m\le 7$ in dimension $d\le 3$.
+
+Two companion works in December 2026 advanced the even-$m$ and $m=3$ frontiers to all dimensions $d\ge 1$:
+\begin{itemize}[leftmargin=*,nosep]
+  \item For $m=4$, \cite{Eriksson2026m4} proved $E_{1,4}, E_{2,4}, E_{3,4}, E_{4,4}$ in all dimensions $d\ge 1$ for \emph{all Hermitian $B=B^*$} (not necessarily PSD) using pure-polynomial sum-of-squares decompositions of the $4$-cycle symbol, and showed that odd $m$ genuinely requires $B\succeq 0$.
+  \item For $m=3$, \cite{Eriksson2026m3} introduced the $3$-cycle Cauchy--Rank-$1$ Schur-slice method with denominator $P_1(x,y,z)=(x+y)(y+z)(z+x)$, proving $E_{n,3}$ (and hence $L_{n,3}\Leftrightarrow L_{3,n}$) in all dimensions $d\ge 1$ for all twelve exponents $n\in\{1,\dots,9,12,15,18\}$.
+\end{itemize}
+
+Despite these advances, two major gaps remained open in December 2026:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{The $m\ge 5$ odd-cycle barrier:} No all-dimension proof of $E_{n,m}$ existed for any odd $m\ge 5$ and any $n\ge 1$ (and for $(n,m)=(5,5)$, the exact Cha--Lee counterexample parameter of \eqref{eq:oqp40}, even the $d=3$ case of $L_{5,5}$ and $E_{5,5}$ was open). Unlike $m=3$, where anchoring one vertex leaves a two-variable kernel $M_z(x,y)$, anchoring one vertex of a $5$-cycle leaves a \emph{four-variable} kernel $M_z((x_1,x_2),(x_4,x_3))$ coupling two pairs of eigenvalues.
+  \item \textbf{Completion of $n+m\le 10$ for Open Quantum Problem~40:} Among all $45$ pairs $(n,m)$ with $n,m\ge 1$ and $n+m\le 10$, exactly five symmetric pairs remained open in general dimension: $(5,4)\leftrightarrow(4,5)$, $(6,4)\leftrightarrow(4,6)$, and $(5,5)$.
+\end{enumerate}
+
+In this paper, we resolve both gaps unconditionally in every dimension $d\ge 1$ (see Figure~\ref{fig:frontier}). Table~\ref{tab:certificates} summarizes all seven exact rational/integer certificates established and machine-checked in this work.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.82\textwidth]{fig_oqp40_grid.pdf}
+  \caption{Complete all-dimension ($d\ge 1$) status of Open Quantum Problem~40 ($L_{n,m}$) and H\"agele's strengthened trace conjecture ($E_{n,m}$) for $1\le n,m\le 9$. Red cells ($E_{5,5}\Rightarrow L_{5,5}$, $E_{1,5}$, $E_{2,5}$) and amber cells ($E_{5,4}\Rightarrow L_{4,5}$, $E_{6,4}\Rightarrow L_{4,6}$, valid for all indefinite Hermitian $B=B^*$) are proved unconditionally in this work, completing every single pair with $n+m\le 10$ ($45/45$ pairs, bold staircase) in every dimension $d\ge 1$.}
+  \label{fig:frontier}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4.5pt}
+  \caption{Summary of all seven exact-$\Q$/exact-$\Z$ certificates verified by \texttt{verify\_zero\_float.py} (\texttt{AST\_AUDIT=(0,0,0)}), $50$-digit \texttt{mpmath}, \texttt{pytest -W error}, and standalone \texttt{Init}-only Lean~4.36.0 (\texttt{BMVm5OQP40}).}
+  \label{tab:certificates}
+  \begin{tabular}{@{}llllrrc@{}}
+    \toprule
+    Case & Scope ($B$, all $d\ge 1$) & Ansatz / Denom. & Block sizes & Orbits / Mons & Max denom & Lean 4 kernel \\
+    \midrule
+    $E_{5,5}\Rightarrow L_{5,5}$ & $B\succeq 0$ (Cha--Lee) & $P_{\mathrm{all}}$ ($r=1$) & $[10,7,7,3]$ & $406\,/\,2416$ & $240$ & 4/4 PD + poly \\
+    $E_{1,5}$ & $B\succeq 0$ & $P_{\mathrm{all}}$ ($r=5$) & $[11,7,7,3]$ & $406\,/\,2266$ & $400$ & 4/4 PD + poly \\
+    $E_{2,5}$ & $B\succeq 0$ & $P_{\mathrm{all}}$ ($r=5$) & $[15,7,10,9]$ & $1096\,/\,6346$ & $8$ & 4/4 PD + poly \\
+    $E_{5,4}\Rightarrow L_{4,5}$ & \textbf{all} $B=B^*$ indef. & Pure SOS ($r=4$) & $[17,14,11,12]$ & $256\,/\,419$ & $40$ & 4/4 PD + poly \\
+    $E_{6,4}\Rightarrow L_{4,6}$ & \textbf{all} $B=B^*$ indef. & Pure SOS ($r=2$) & $[8,7,4,6]$ & $72\,/\,165$ & $8$ & 4/4 PD + poly \\
+    $\Psi_4(E_{5,5})$ & \textbf{all} $H=H^*$ indef. & Pure SOS ($r=1$) & $[4,1,2]$ & $13\,/\,56$ & $4$ & 3/3 PD + poly \\
+    Farkas $P_{\mathrm{cyc}}$ & $E_{5,5}$ \& $E_{1,5}$ dual & $P_{\mathrm{cyc}}$ ($r=1,5$) & $[14,20]$ dual & $111$ orbits & $\Z$ exact & signs $<0$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Universal Tensor--Hadamard Schur-Slice Reduction for Odd \texorpdfstring{$m$}{m}}\label{sec:framework}
+
+Let $A \in M_d(\C)$ be positive definite with spectral decomposition $A = \diag(a_1,\dots,a_d)$ ($a_i > 0$) in an orthonormal eigenbasis, and let $B \in M_d(\C)$ be Hermitian. Expanding $(tA+sB)^{n+m}$ in the eigenbasis of $A$ yields the exact cyclic-word representation (see \cite{Hagele2026,Eriksson2026m3})
+\begin{equation}\label{eq:trace-symbol}
+  \binom{n+m-1}{m-1}\Bigl(A_{n,m}(A,B) - \Tr\!\bigl((A^{n/m}B)^m\bigr)\Bigr)
+  \;=\; \sum_{i_1,\dots,i_m=1}^d \Delta_{n,m}(a_{i_1},\dots,a_{i_m}) \, B_{i_1 i_2} B_{i_2 i_3}\cdots B_{i_m i_1},
+\end{equation}
+where the $m$-variable symmetric symbol $\Delta_{n,m}$ is given by
+\begin{equation}\label{eq:Delta-def}
+  \Delta_{n,m}(x_1,\dots,x_m) \;:=\; h_n(x_1,\dots,x_m) - \binom{n+m-1}{m-1}(x_1\cdots x_m)^{n/m},
+\end{equation}
+with $h_n(x_1,\dots,x_m) := \sum_{\alpha_1+\dots+\alpha_m=n} x_1^{\alpha_1}\cdots x_m^{\alpha_m}$ the complete homogeneous symmetric polynomial of degree $n$. (Indeed, there are $\binom{n+m}{m}$ words of length $n+m$ with $n$ letters $A$ and $m$ letters $B$; grouping by cyclic rotations starting with $B$ accounts for $\frac{n+m}{m}\binom{n+m-1}{m-1} = \binom{n+m}{m}$, so each of the $\binom{n+m-1}{m-1}$ exponent tuples $(\alpha_1,\dots,\alpha_m)$ enters with equal weight $\binom{n+m-1}{m-1}^{-1}$ in $A_{n,m}(A,B)$.)
+
+\subsection{The Universal Odd-\texorpdfstring{$m$}{m} Tensor--Hadamard Factorization}
+
+For any odd integer $m = 2\ell + 1 \ge 3$, fix an anchor index $k = i_m \in \{1,\dots,d\}$ and fold the remaining $2\ell$ indices into a \emph{left arm} $\mathbf{p} = (i_1,\dots,i_\ell) \in \{1,\dots,d\}^\ell$ and a \emph{right arm} $\mathbf{q} = (i_{2\ell}, i_{2\ell-1}, \dots, i_{\ell+1}) \in \{1,\dots,d\}^\ell$ (note the reversed ordering on the right arm!). Define the $d^\ell \times d^\ell$ Hermitian matrix $\mathbf{T}^{(k)}$ by
+\begin{equation}\label{eq:T-def}
+  \mathbf{T}^{(k)}_{\mathbf{p},\mathbf{q}} \;:=\;
+  B_{k,i_1} B_{i_1,i_2}\cdots B_{i_{\ell-1},i_\ell}\,
+  B_{i_\ell, i_{\ell+1}}\,
+  B_{i_{\ell+1}, i_{\ell+2}}\cdots B_{i_{2\ell}, k}.
+\end{equation}
+
+\begin{theorem}[Universal Tensor--Hadamard Schur-Slice Theorem for Odd $m=2\ell+1$]\label{thm:tensor-hadamard}
+Let $m = 2\ell+1 \ge 3$ be odd, $d \ge 1$, $A = \diag(a_1,\dots,a_d)\succ 0$, and $B \in M_d(\C)$ be positive semidefinite ($B\succeq 0$).
+\begin{enumerate}[leftmargin=*,nosep]
+  \item For every anchor $k\in\{1,\dots,d\}$, the $d^\ell \times d^\ell$ matrix $\mathbf{T}^{(k)}$ is positive semidefinite: $\mathbf{T}^{(k)} \succeq 0$.
+  \item Suppose $M_z(\mathbf{x},\mathbf{y})$ is a real-valued symmetric positive-semidefinite kernel on $\R_{>0}^\ell \times \R_{>0}^\ell$ for every fixed $z>0$ (meaning that for every $N\ge 1$ and every finite family $\{(\mathbf{x}^{(r)})\}_{r=1}^N \subset \R_{>0}^\ell$, the Gram matrix $[M_z(\mathbf{x}^{(r)},\mathbf{x}^{(s)})]_{r,s=1}^N \succeq 0$), and suppose $M_z$ satisfies the $m$-cyclic polynomial identity
+  \begin{equation}\label{eq:m-cyclic-id}
+    \sum_{s=0}^{m-1} M_{x_{s+m}}\!\bigl((x_{s+1},\dots,x_{s+\ell}),\,(x_{s+2\ell},\dots,x_{s+\ell+1})\bigr)
+    \;=\; m\,c\,\Delta_{n,m}(x_1^r,\dots,x_m^r)
+  \end{equation}
+  for some positive constants $c>0$ and $r\in\N$ (indices modulo $m$). Then $E_{n,m}$ and $L_{n,m}$ hold unconditionally for every dimension $d\ge 1$ and all $A,B\succeq 0$, as well as for all positive trace-class operators $A,B$ on any separable Hilbert space.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part 1.} Because $B = B^*$, reversing the right-arm path conjugates every entry:
+\[
+  B_{i_{\ell+1},i_{\ell+2}}\cdots B_{i_{2\ell-1},i_{2\ell}}\, B_{i_{2\ell},k}
+  \;=\; \overline{B_{k,i_{2\ell}}}\;\overline{B_{i_{2\ell},i_{2\ell-1}}}\cdots \overline{B_{i_{\ell+2},i_{\ell+1}}}
+  \;=\; \overline{B_{k,q_1}\,B_{q_1,q_2}\cdots B_{q_{\ell-1},q_\ell}}.
+\]
+Let $w^{(k)} \in \C^{d^\ell}$ be the column vector with entries $w^{(k)}_{\mathbf{p}} := B_{k,p_1} B_{p_1,p_2}\cdots B_{p_{\ell-1},p_\ell}$, and let $J_{d^{\ell-1}} = \mathbf{1}\mathbf{1}^\top \succeq 0$ be the all-ones matrix of size $d^{\ell-1}$. Then $\mathbf{T}^{(k)}$ factors entrywise as a Hadamard product of two manifestly PSD matrices:
+\begin{equation}\label{eq:T-factor}
+  \mathbf{T}^{(k)} \;=\; \bigl(w^{(k)} (w^{(k)})^*\bigr) \;\circ\; \bigl(J_{d^{\ell-1}} \otimes B\bigr).
+\end{equation}
+(Indeed, for $\mathbf{p}=(p_1,\dots,p_\ell)$ and $\mathbf{q}=(q_1,\dots,q_\ell)$ with $p_\ell=i_\ell$ and $q_\ell=i_{\ell+1}$, the $((\mathbf{p}),(\mathbf{q}))$-entry of $J_{d^{\ell-1}}\otimes B$ is precisely $B_{p_\ell, q_\ell} = B_{i_\ell, i_{\ell+1}}$.) Equivalently, peeling one edge at a time at $m=5$ ($\ell=2$) writes $\mathbf{T}^{(k)} = (u_k u_k^* \otimes J_d) \circ (\vecop(B)\vecop(B)^*) \circ (J_d \otimes B)$, where $(u_k)_i = B_{k,i}$. Since $w^{(k)}(w^{(k)})^* \succeq 0$ and $J_{d^{\ell-1}}\otimes B \succeq 0$, Schur's product theorem gives $\mathbf{T}^{(k)} \succeq 0$.
+
+\emph{Part 2.} Set $x_i := a_i^{1/r} > 0$. By cyclic invariance of the $m$-cycle sum \eqref{eq:trace-symbol} and the identity \eqref{eq:m-cyclic-id},
+\begin{align*}
+  m\,c\binom{n+m-1}{m-1}&\Bigl(A_{n,m}(A,B) - \Tr\bigl((A^{n/m}B)^m\bigr)\Bigr) \\
+  &= \sum_{i_1,\dots,i_m=1}^d \sum_{s=0}^{m-1} M_{x_{i_{s+m}}}\!\bigl((x_{i_{s+1}},\dots,x_{i_{s+\ell}}),(x_{i_{s+2\ell}},\dots,x_{i_{s+\ell+1}})\bigr) B_{i_1 i_2}\cdots B_{i_m i_1} \\
+  &= m \sum_{k=1}^d \sum_{\mathbf{p},\mathbf{q}\in\{1,\dots,d\}^\ell} \mathbf{T}^{(k)}_{\mathbf{p},\mathbf{q}}\, M_{x_k}\!\bigl((x_{p_1},\dots,x_{p_\ell}),(x_{q_1},\dots,x_{q_\ell})\bigr) \\
+  &= m \sum_{k=1}^d \mathbf{1}^\top \bigl(\mathbf{T}^{(k)} \circ \mathbf{M}^{(k)}\bigr)\mathbf{1} \;\ge\; 0,
+\end{align*}
+where $\mathbf{M}^{(k)}_{\mathbf{p},\mathbf{q}} := M_{x_k}((x_{p_1},\dots,x_{p_\ell}),(x_{q_1},\dots,x_{q_\ell})) \succeq 0$ by assumption, so $\mathbf{T}^{(k)}\circ\mathbf{M}^{(k)} \succeq 0$ by Schur's product theorem and hence $\mathbf{1}^\top(\mathbf{T}^{(k)}\circ\mathbf{M}^{(k)})\mathbf{1}\ge 0$ for every slice $k$. Extension to arbitrary $A\succeq 0$ follows by continuity ($A+\varepsilon I \succ 0$, $\varepsilon\downarrow 0$), and extension to positive trace-class operators on any separable Hilbert space follows by strong finite-rank projection approximation $P_N A P_N, P_N B P_N$ since $A_{n,m}$ and $\Tr((A^{n/m}B)^m)$ are continuous in trace norm.
+\end{proof}
+
+\subsection{The Double-Cauchy Complete-Graph Kernel at \texorpdfstring{$m=5$}{m=5}}
+
+At $m=5$ ($\ell=2$), the anchor is $z = x_5$, the left arm is $(x_1,x_2)$, and the right arm is $(x_4,x_3)$. Define the arm denominator and the complete-graph $K_5$ denominator by
+\begin{equation}\label{eq:arm-Pall}
+  D_{\mathrm{arm}}(x_1,x_2;z) \;:=\; (x_1+z)(x_2+z)(x_1+x_2), \qquad
+  P_{\mathrm{all}}(x_1,\dots,x_5) \;:=\; \prod_{1\le a < b \le 5} (x_a + x_b).
+\end{equation}
+Notice that $D_{\mathrm{arm}}(x_1,x_2;z)\,D_{\mathrm{arm}}(x_4,x_3;z)$ divides $P_{\mathrm{all}}$ with exact quotient
+\[
+  \frac{P_{\mathrm{all}}(x_1,x_2,x_3,x_4,z)}{D_{\mathrm{arm}}(x_1,x_2;z)\,D_{\mathrm{arm}}(x_4,x_3;z)}
+  \;=\; (x_1+x_4)(x_2+x_3)(x_1+x_3)(x_2+x_4).
+\]
+Crucially, $(x_1+x_4)^{-1}$ and $(x_2+x_3)^{-1}$ are \emph{symmetric Cauchy kernels} in $((x_1,x_2),(x_4,x_3))$:
+\begin{equation}\label{eq:double-cauchy-laplace}
+\begin{aligned}
+  \frac{1}{x_1+x_4} &= \int_0^\infty e^{-t_1 x_1} e^{-t_1 x_4}\,dt_1 \;\succeq\; 0, \\
+  \frac{1}{(x_1+x_4)(x_2+x_3)} &= \int_0^\infty\!\!\int_0^\infty e^{-t_1 x_1 - t_2 x_2} e^{-t_1 x_4 - t_2 x_3}\,dt_1\,dt_2 \;\succeq\; 0,
+\end{aligned}
+\end{equation}
+whereas the crossed factor $(x_1+x_3)^{-1}(x_2+x_4)^{-1}$ is \emph{not} PSD in $((x_1,x_2),(x_4,x_3))$ (at $(1,100)$ vs.\ $(100,1)$, the off-diagonal $1/400$ exceeds the diagonal $1/101^2$). Consequently, we leave $(x_1+x_3)(x_2+x_4)$ in the numerator and construct a four-block double-Cauchy kernel on $\R_{>0}^2\times\R_{>0}^2$:
+\begin{equation}\label{eq:Mz-4block}
+\begin{aligned}
+  M_z\bigl((x_1,x_2),(x_4,x_3)\bigr)
+  \;=\;& \frac{1}{D_{\mathrm{arm}}(x_1,x_2;z)\,D_{\mathrm{arm}}(x_4,x_3;z)} \\
+       &\times \sum_{(\alpha,\beta)\in\{0,1\}^2}
+        \frac{z^{\sigma_{\alpha\beta}}}{(x_1+x_4)^\alpha (x_2+x_3)^\beta}
+        \, v_{\alpha\beta}(x_1,x_2,z)^\top G_{\alpha\beta}\, v_{\alpha\beta}(x_4,x_3,z),
+\end{aligned}
+\end{equation}
+where $G_{\alpha\beta} \succ 0$ are symmetric positive-definite rational Gram matrices, $v_{\alpha\beta}(x,y,z)$ are column vectors of homogeneous integer polynomials vanishing on the diagonal $x=y=z$, and the parity exponents $\sigma_{\alpha\beta}\in\{0,1\}$ match total degree:
+\[
+  (\sigma_{00},\sigma_{10},\sigma_{01},\sigma_{11}) \;=\;
+  \begin{cases}
+    (1,0,0,1) & \text{if } nr \text{ is odd } (E_{5,5},\, E_{1,5}), \\
+    (0,1,1,0) & \text{if } nr \text{ is even } (E_{2,5}).
+  \end{cases}
+\]
+
+\begin{lemma}[Manifest PSDness of the Double-Cauchy Kernel]\label{lem:Mz-psd}
+If $G_{\alpha\beta} \succeq 0$ for all $(\alpha,\beta)\in\{0,1\}^2$, then for every $z > 0$ the kernel $M_z$ in \eqref{eq:Mz-4block} is symmetric and positive semidefinite on $\R_{>0}^2 \times \R_{>0}^2$.
+\end{lemma}
+
+\begin{proof}
+Each summand $(\alpha,\beta)$ is a Hadamard product of (i) the positive scalar $z^{\sigma_{\alpha\beta}} > 0$, (ii) the rank-$1$ diagonal scaling $\bigl[D_{\mathrm{arm}}(x_1,x_2;z)\bigr]^{-1} \bigl[D_{\mathrm{arm}}(x_4,x_3;z)\bigr]^{-1} \succeq 0$, (iii) the Cauchy kernel $(x_1+x_4)^{-\alpha}(x_2+x_3)^{-\beta} \succeq 0$ from \eqref{eq:double-cauchy-laplace}, and (iv) the polynomial Gram kernel $v_{\alpha\beta}(x_1,x_2,z)^\top G_{\alpha\beta} v_{\alpha\beta}(x_4,x_3,z) \succeq 0$. By Schur's product theorem and closure of PSD kernels under addition, $M_z \succeq 0$ on $\R_{>0}^2\times\R_{>0}^2$.
+\end{proof}
+
+Multiplying \eqref{eq:m-cyclic-id} by $P_{\mathrm{all}}$ clears every denominator and reduces $E_{n,5}$ to an exact finite-dimensional polynomial identity in $\Z[x_1,\dots,x_5]$:
+\begin{equation}\label{eq:m5-cleared}
+\begin{aligned}
+  \sum_{s=0}^{4} \Biggl[\sum_{(\alpha,\beta)\in\{0,1\}^2} W_{\alpha\beta}(x_1,\dots,x_5)\, v_{\alpha\beta}(x_1,x_2,x_5)^\top G_{\alpha\beta}\, &v_{\alpha\beta}(x_4,x_3,x_5)\Biggr]_{\text{shift } s} \\
+  &\;=\; c_{\mathrm{lhs}}\, \Delta_{n,5}(x_1^r,\dots,x_5^r)\, P_{\mathrm{all}}(x_1,\dots,x_5),
+\end{aligned}
+\end{equation}
+where $W_{\alpha\beta}(x_1,\dots,x_5) = x_5^{\sigma_{\alpha\beta}}(x_1+x_3)(x_2+x_4)(x_1+x_4)^{1-\alpha}(x_2+x_3)^{1-\beta}$.
+
+\section{First All-Dimension \texorpdfstring{$m=5$}{m=5} Proofs (\texorpdfstring{$E_{5,5}, E_{1,5}, E_{2,5}$}{E55, E15, E25}) and Obstruction}\label{sec:m5}
+
+Solving the linear-SDP feasibility system \eqref{eq:m5-cleared} directly on the full polynomial basis yields boundary-rank (strictly non-interior) solutions because $\Delta_{n,5}(x^r) P_{\mathrm{all}}(x)$ vanishes to prescribed orders along coordinate hyperplanes $x_i=0$ and pairs $x_i=x_j=0$, forcing exact algebraic faces in the Gram cone. By iteratively identifying the exact rational nullvectors of each Gram block via our damped-Newton log-barrier SDP solver and performing exact facial reduction over $\Q$ (followed by exact rational RREF via \texttt{DomainMatrix} over $\Q$ and small-denominator rounding), we obtain \emph{strictly positive-definite} exact-$\Q$ certificates for all three $m=5$ targets.
+
+\begin{theorem}[All-Dimension $E_{5,5}$ ($L_{5,5}$), $E_{1,5}$, and $E_{2,5}$]\label{thm:m5-main}
+For every dimension $d\ge 1$ and all positive semidefinite matrices $A,B\in M_d(\C)$ ($A,B\succeq 0$):
+\begin{align}
+  A_{5,5}(A,B) &\;\ge\; \Tr\bigl((AB)^5\bigr), \label{eq:E55}\\
+  A_{1,5}(A,B) &\;\ge\; \Tr\bigl((A^{1/5}B)^5\bigr), \label{eq:E15}\\
+  A_{2,5}(A,B) &\;\ge\; \Tr\bigl((A^{2/5}B)^5\bigr). \label{eq:E25}
+\end{align}
+In particular, Open Quantum Problem~40 ($L_{5,5}$),
+\[
+  A_{5,5}(e^\alpha, e^\beta) \;\ge\; \Tr e^{5\alpha + 5\beta} \qquad \forall\,\alpha=\alpha^*,\;\beta=\beta^* \in M_d(\C),\;\forall\, d\ge 1,
+\]
+holds unconditionally in every dimension $d\ge 1$, in sharp contrast to the $3\times 3$ failure of the upper bound in \eqref{eq:oqp40} at $(5,5)$ discovered by Cha and Lee \cite{ChaLee2026}.
+\end{theorem}
+
+\begin{proof}
+We exhibit explicit rational Gram matrices $G_{\alpha\beta}\in\Q^{R_{\alpha\beta}\times R_{\alpha\beta}}$ and integer polynomial bases $v_{\alpha\beta}\in\Z[x,y,z]^{R_{\alpha\beta}}$ stored in the companion certificate files \texttt{cert\_E55\_exact\_Q.json} ($r=1$, $c_{\mathrm{lhs}}=5$, sizes $[10,7,7,3]$, $\max\text{denom}=240$), \texttt{cert\_E15\_exact\_Q.json} ($r=5$, $c_{\mathrm{lhs}}=1$, sizes $[11,7,7,3]$, $\max\text{denom}=400$), and \texttt{cert\_E25\_exact\_Q.json} ($r=5$, $c_{\mathrm{lhs}}=5$, sizes $[15,7,10,9]$, $\max\text{denom}=8$).
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \emph{Exact polynomial identities:} Expanding \eqref{eq:m5-cleared} in exact rational arithmetic over $\Z[x_1,\dots,x_5]$ matches every monomial bit-for-bit across all $406$ $D_5$-orbits ($2{,}416$ monomials for $E_{5,5}$, $2{,}266$ monomials for $E_{1,5}$) and all $1{,}096$ $D_5$-orbits ($6{,}346$ monomials for $E_{2,5}$), with zero residual; all three cleared-denominator $5$-variable identities are kernel-verified in Lean~4.36.0 (\texttt{poly\_id\_E55}, \texttt{poly\_id\_E15}, \texttt{poly\_id\_E25}).
+  \item \emph{Strict positive definiteness:} Exact rational $LDL^\top$ factorization verifies $G_{\alpha\beta} \succ 0$ strictly for all $12$ blocks (minimum rational pivots $> 0.10$, and all $12$ cleared-denominator integer congruence witnesses $R\cdot G_{\alpha\beta} = U\diag(w)U^\top$ are kernel-verified in Lean~4.36.0 in \texttt{BMVm5OQP40.CertGramPos}; see Appendix~\ref{app:extracts} for explicit $K_{11}$ blocks).
+\end{enumerate}
+By Lemma~\ref{lem:Mz-psd} and Theorem~\ref{thm:tensor-hadamard}, \eqref{eq:E55}--\eqref{eq:E25} hold for all $A,B\succeq 0$ and all $d\ge 1$. Applying Araki--Lieb--Thirring to \eqref{eq:E55} yields $L_{5,5}$ in every dimension $d\ge 1$.
+\end{proof}
+
+\subsection{Fixed-Ansatz Infeasibility of the Pentagon Denominator \texorpdfstring{$P_{\mathrm{cyc}}$}{P\_cyc}}
+
+At $m=3$, the cyclic edge denominator $P_1=(x_1+x_2)(x_2+x_3)(x_3+x_1)$ coincides with the complete-graph $K_3$ denominator and suffices for $E_{3,3}$ and $E_{1,3}$ \cite{Eriksson2026m3}. At $m=5$, however, the cyclic pentagon denominator $P_{\mathrm{cyc}} := (x_1+x_2)(x_2+x_3)(x_3+x_4)(x_4+x_5)(x_5+x_1)$ omits all five chords of $K_5$---in particular, relative to $P_{\mathrm{all}}$ it lacks both the arm-to-anchor chords $(x_2+z),(x_3+z)$ (forcing a reduced arm denominator $D_{\mathrm{cyc}}(x_1,x_2;z) := (x_1+z)(x_1+x_2)$ instead of $D_{\mathrm{arm}}$) and the upper cross-arm Cauchy chord $(x_1+x_4)$ (Figure~\ref{fig:schur_stab}(a)). Thus the natural first-order $P_{\mathrm{cyc}}$-supported Schur-slice ansatz has denominator $D_{\mathrm{cyc}}(x_1,x_2;z) D_{\mathrm{cyc}}(x_4,x_3;z)(x_2+x_3) = P_{\mathrm{cyc}}$ and exactly two PSD blocks: $R_0$ (cleared weight $z(x_2+x_3)$, arm basis of homogeneous degree $4$ vanishing at $x_1=x_2=z$, size $14\times 14$) and $C_1$ (cleared weight $1$, single Cauchy edge $(x_2+x_3)^{-1}$, arm basis of homogeneous degree $5$ vanishing at $x_1=x_2=z$, size $20\times 20$).
+
+\begin{theorem}[Exact-Integer Farkas Infeasibility of the Two-Block $P_{\mathrm{cyc}}$ Ansatz]\label{thm:farkas-pcyc}
+For both $E_{5,5}$ ($r=1$) and $E_{1,5}$ ($r=5$), the two-block $P_{\mathrm{cyc}}$ Schur-slice ansatz described above is strictly infeasible: there exist no positive semidefinite matrices $G_0 \in \mathbb{S}^{14}_+$, $G_1 \in \mathbb{S}^{20}_+$ satisfying the $111$ $D_5$-orbit constraints of the $P_{\mathrm{cyc}}$-cleared degree-$10$ cyclic identity.
+\end{theorem}
+
+\begin{proof}
+Write the $111$ orbit-matching linear constraints as $\sum_{k\in\{0,1\}} \langle A_k^{(r)}, G_k \rangle = b_r$ ($r=1,\dots,111$), where $A_k^{(r)}$ are exact integer symmetric matrices and $b\in\Z^{111}$ is the orbit vector of $c_{\mathrm{lhs}}\Delta_{n,5}(x^r)P_{\mathrm{cyc}}(x)$. By weak SDP duality (Farkas' lemma for the PSD cone), if there exists $y\in\Z^{111}$ such that
+\[
+  M_k(y) \;:=\; \sum_{r=1}^{111} y_r A_k^{(r)} \;\succ\; 0 \quad (k=0,1)
+  \qquad\text{and}\qquad
+  y^\top b \;<\; 0,
+\]
+then any feasible $G_0, G_1 \succeq 0$ would satisfy $0 \le \sum_{k=0}^1 \langle M_k(y), G_k\rangle = y^\top b < 0$, a contradiction. The certificate file \texttt{farkas\_Pcyc\_E55\_E15.json} provides explicit integer vectors $y^{(5,5)}, y^{(1,5)} \in \Z^{111}$ satisfying
+\[
+  (y^{(5,5)})^\top b^{(5,5)} = -15150 < 0, \qquad (y^{(1,5)})^\top b^{(1,5)} = -696 < 0,
+\]
+for which exact rational $LDL^\top$ factorization in \texttt{verify\_zero\_float.py} verifies $M_0(y) \succ 0$ and $M_1(y) \succ 0$ strictly in both cases.
+\end{proof}
+
+\begin{remark}[Heuristic Geometric Interpretation]\label{rem:heuristic-pcyc}
+Theorem~\ref{thm:farkas-pcyc} rigorously excludes only the specified two-block $P_{\mathrm{cyc}}$ ansatz (and does not rule out higher powers $P_{\mathrm{cyc}}^p$ or alternative denominators). Heuristically, in the bivariate variable $(x_1,x_2)$ a single Cauchy factor $(x_2+x_3)^{-1}$ places a pole on $\ReOp(x_2)=0$ without placing a matching cross-arm pole on $\ReOp(x_1)=0$, whereas promoting $P_{\mathrm{cyc}}$ to the complete-graph $K_5$ denominator $P_{\mathrm{all}}$ supplies both the missing arm chord $(x_2+z)$ and the missing Cauchy chord $(x_1+x_4)$, enabling the four-block double-Cauchy certificates of Theorem~\ref{thm:m5-main}.
+\end{remark}
+
+\section{All-Dimension \texorpdfstring{$E_{5,4}$}{E54} and \texorpdfstring{$E_{6,4}$}{E64} for Indefinite Hermitian \texorpdfstring{$B=B^*$}{B=B*} and OQP~40 for \texorpdfstring{$n+m\le 10$}{n+m <= 10}}\label{sec:m4}
+
+For even $m=4$, the $4$-cycle trace functional $\sum_{i,j,k,l} \Delta_{n,4}(a_i,a_j,a_k,a_l) B_{ij} B_{jk} B_{kl} B_{li}$ admits a direct sum-of-squares representation over \emph{all indefinite Hermitian matrices $B=B^*$} (without assuming $B\succeq 0$), because folding the $4$-cycle along the diagonal $(i,k)$ pairs $(B_{ij}B_{jk})$ with its exact complex conjugate $\overline{B_{il}B_{lk}} = B_{kl}B_{li}$:
+\begin{equation}\label{eq:m4-fold}
+\begin{aligned}
+  \sum_{i,j,k,l=1}^d w(x_i,x_k)\,\phi(x_i,x_j,x_k)\,\phi(x_i,x_l,x_k)&\, B_{ij} B_{jk} B_{kl} B_{li} \\
+  &\;=\; \sum_{i,k=1}^d w(x_i,x_k)\,\Biggl|\sum_{j=1}^d \phi(x_i,x_j,x_k)\, B_{ij} B_{jk}\Biggr|^2 \;\ge\; 0
+\end{aligned}
+\end{equation}
+for every $w(x,z)\ge 0$ on $\R_{>0}^2$ and every real polynomial $\phi(x,y,z)$ \cite{Eriksson2026m4}.
+
+\subsection{Symmetry Decoupling and Double-Vanishing Facial Geometry}
+
+To solve $E_{6,4}$ ($r=2$, total degree $12$) and $E_{5,4}$ ($r=4$, total degree $20$) in pure polynomials (zero denominators!) with weights $w_1(x,z) = 1$ and $w_{xz}(x,z) = xz$, we exploit two exact algebraic symmetries:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{$x\leftrightarrow z$ Parity Decoupling:} Since $\Delta_{n,4}(x^r,y^r,z^r,w^r)$ is invariant under $(x,y,z,w)\mapsto (z,y,x,w)$, splitting every polynomial basis $\phi(x,y,z)$ into its symmetric part $\phi_+(x,y,z)=\phi_+(z,y,x)$ and antisymmetric part $\phi_-(x,y,z)=-\phi_-(z,y,x)$ block-diagonalizes every Gram matrix into four decoupled blocks (\texttt{w1\_sym}, \texttt{w1\_anti}, \texttt{wxz\_sym}, \texttt{wxz\_anti}) with zero loss of generality.
+  \item \textbf{Even-$r$ Double-Vanishing Law ($\phi(1,1,1) = \phi(1,-1,1) = 0$):} Because $r$ is even ($r=2$ for $E_{6,4}$ and $r=4$ for $E_{5,4}$), $u^r = (-u)^r$ implies that $\Delta_{n,4}(x^r,y^r,z^r,w^r)$ vanishes not only at $(1,1,1,1)$ but also at $(1,-1,1,-1)$. Consequently, every symmetric SOS factor $\phi_+(x,y,z)$ must vanish at \emph{both} $(1,1,1)$ and $(1,-1,1)$---equivalently, its even-$y$-degree part and its odd-$y$-degree part vanish at $(1,1,1)$ \emph{separately}. Enforcing this exact algebraic-geometry constraint together with the monomial parity of $\Delta_{n,4}(x^r)$ removes the entire degenerate face of $E_{5,4}$ in a single step, exposing a deep strict interior.
+\end{enumerate}
+
+\begin{theorem}[All-Dimension $E_{5,4}$ and $E_{6,4}$ for All Indefinite Hermitian $B=B^*$]\label{thm:m4-main}
+For every dimension $d\ge 1$, every positive semidefinite matrix $A \in M_d(\C)$ ($A\succeq 0$), and \emph{every Hermitian matrix $B = B^* \in M_d(\C)$ (not necessarily positive semidefinite)}:
+\begin{align}
+  A_{5,4}(A,B) &\;\ge\; \Tr\bigl((A^{5/4}B)^4\bigr), \label{eq:E54}\\
+  A_{6,4}(A,B) &\;\ge\; \Tr\bigl((A^{3/2}B)^4\bigr). \label{eq:E64}
+\end{align}
+In particular, Open Quantum Problem~40 holds unconditionally for $L_{5,4}\Leftrightarrow L_{4,5}$ and $L_{6,4}\Leftrightarrow L_{4,6}$ in every dimension $d\ge 1$.
+\end{theorem}
+
+\begin{proof}
+The certificate files \texttt{cert\_E64\_exact\_Q.json} ($r=2$, sizes $[8,7,4,6]$, $\max\text{denom}=8$) and \texttt{cert\_E54\_exact\_Q.json} ($r=4$, sizes $[17,14,11,12]$, $\max\text{denom}=40$) supply four strictly positive-definite rational Gram matrices $G_b \succ 0$ and integer polynomial bases $v_b(x,y,z)$ satisfying the exact $4$-cyclic polynomial identity in $\Z[x,y,z,w]$:
+\begin{equation}\label{eq:m4-id}
+  4\Delta_{n,4}(x^r,y^r,z^r,w^r)
+  \;=\; \sum_{s=0}^{3} \Biggl[\sum_{b=1}^{4} w_b(x,z)\, v_b(x,y,z)^\top G_b\, v_b(x,w,z)\Biggr]_{\text{shift } s},
+\end{equation}
+verified bit-for-bit across all $72$ $D_4$-orbits ($165$ monomials) for $E_{6,4}$ and all $256$ $D_4$-orbits ($419$ monomials) for $E_{5,4}$ in both \texttt{verify\_zero\_float.py} and Lean~4.36.0 (\texttt{poly\_id\_E64}, \texttt{poly\_id\_E54}), with strict exact-$\Q$ $LDL^\top>0$ (and all $8$ cleared-denominator Gram matrices kernel-verified strictly PD in Lean~4.36.0). Summing \eqref{eq:m4-id} against $B_{i_1 i_2}B_{i_2 i_3}B_{i_3 i_4}B_{i_4 i_1}$ with $x_i=a_i^{1/r}$ and dividing by $4$ gives, by cyclic invariance and \eqref{eq:m4-fold},
+\begin{equation}\label{eq:m4-sos-trace}
+  \binom{n+3}{3}\Bigl(A_{n,4}(A,B) - \Tr\bigl((A^{n/4}B)^4\bigr)\Bigr)
+  \;=\; \sum_{i,k=1}^d \sum_{b=1}^{4} w_b(x_i,x_k)\, \Phi_{b;i,k}^*\, G_b\, \Phi_{b;i,k} \;\ge\; 0,
+\end{equation}
+where $(\Phi_{b;i,k})_p := \sum_{j=1}^d (v_b)_p(x_i,x_j,x_k) B_{ij} B_{jk} \in \C$. Extension to $A\succeq 0$ follows by continuity.
+\end{proof}
+
+\begin{corollary}[Complete All-Dimension Resolution of Open Quantum Problem~40 for $n+m\le 10$]\label{cor:oqp40-complete}
+For every pair of positive integers $(n,m)$ with $n+m\le 10$ ($45/45$ pairs), every dimension $d\ge 1$, and all Hermitian matrices $\alpha,\beta \in M_d(\C)$,
+\[
+  A_{n,m}(e^\alpha, e^\beta) \;\ge\; \Tr e^{n\alpha + m\beta}.
+\]
+\end{corollary}
+
+\begin{proof}
+By symmetry $L_{n,m}\Leftrightarrow L_{m,n}$, assume $m \le n$. Every pair with $1\le m \le n$ and $n+m\le 10$ falls into one of six cases established for all $d\ge 1$: (i) $m\in\{1,2\}$ \cite{Hagele2026}; (ii) $m=3$, $3\le n\le 7$ (companion AIRR preprint \cite{Eriksson2026m3}, machine-checked in Lean~4.36.0); (iii) $(n,m)=(4,4)$ (companion AIRR preprint \cite{Eriksson2026m4}, machine-checked in Lean~4.36.0); (iv) $(n,m)=(5,4)$ (Theorem~\ref{thm:m4-main}); (v) $(n,m)=(6,4)$ (Theorem~\ref{thm:m4-main}); and (vi) $(n,m)=(5,5)$ (Theorem~\ref{thm:m5-main}). Exhaustive enumeration of all $45$ pairs is formally verified in \texttt{BMVm5OQP40.oqp40\_all\_n\_plus\_m\_le\_10\_covered}.
+\end{proof}
+
+\section{Equality Characterization, Quantitative Commutator Stability, and Shift Expansion}\label{sec:stability}
+
+Because every Gram block in our certificates is \emph{strictly} positive definite ($G \succ 0$), we extract both explicit rational commutator lower bounds and complete equality characterizations directly from the certificates.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig_schur_slice_and_stability.pdf}
+  \caption{(a) Geometry of the $m=5$ Schur-slice anchoring $i_5=k$ ($z=x_5$) with left arm $(x_1,x_2)$ and right arm $(x_4,x_3)$, showing the missing Cauchy chord $(x_1+x_4)^{-1}$ that forces exact-integer Farkas infeasibility of $P_{\mathrm{cyc}}$ ($y^\top b=-15150,-696<0$) and necessitates the complete-graph $K_5$ denominator $P_{\mathrm{all}}$. (b) Empirical verification of Theorem~\ref{thm:m4-stability} across $240$ random complex \emph{indefinite} trace-zero Hermitian matrices $B=B^*$ in $d\in\{3,4,5\}$ for $E_{6,4}$ ($c_{6,4}=1/63$) and $E_{5,4}$ ($c_{5,4}=1491143/30034032 > 1/21$): zero violations across $12$ orders of magnitude.}
+  \label{fig:schur_stab}
+\end{figure}
+
+\subsection{Complete Equality Characterization for \texorpdfstring{$E_{5,5}, E_{1,5}, E_{2,5}$}{E55, E15, E25}}
+
+\begin{theorem}[Equality Characterization at $m=5$]\label{thm:m5-equality}
+Let $n\in\{1,2,5\}$, $d\ge 1$, $A\in M_d(\C)$ be positive definite ($A\succ 0$), and $B\in M_d(\C)$ be positive semidefinite ($B\succeq 0$). Then
+\[
+  A_{n,5}(A,B) \;=\; \Tr\bigl((A^{n/5}B)^5\bigr) \quad\Longleftrightarrow\quad [A,B] = 0.
+\]
+\end{theorem}
+
+\begin{proof}
+Sufficiency ($[A,B]=0$) is immediate since all words with $n$ letters $A$ and $5$ letters $B$ equal $A^n B^5 = (A^{n/5}B)^5$. For necessity, suppose $A_{n,5}(A,B) = \Tr((A^{n/5}B)^5)$ with $A=\diag(a_1,\dots,a_d)\succ 0$ and $x_i=a_i^{1/r}>0$. Because all four kernel blocks $K_{\alpha\beta}$ contribute non-negatively to every Schur slice $k$, equality forces the double-Cauchy $K_{11}$ slice contribution to vanish for every $k\in\{1,\dots,d\}$:
+\[
+  \sum_{i_1,i_2,i_3,i_4=1}^d \mathbf{T}^{(k)}_{(i_1,i_2),(i_4,i_3)}\, K_{11}\bigl((x_{i_1},x_{i_2}),(x_{i_4},x_{i_3});\,x_k\bigr) \;=\; 0.
+\]
+Write the spectral decomposition $B = \sum_{\gamma} \mu_\gamma v_\gamma v_\gamma^*$ ($\mu_\gamma > 0$), so that
+\[
+  \mathbf{T}^{(k)}_{(i_1,i_2),(i_4,i_3)} \;=\; \sum_\gamma \mu_\gamma \bigl(B_{k,i_1} B_{i_1,i_2} v_{\gamma,i_2}\bigr)\overline{\bigl(B_{k,i_4} B_{i_4,i_3} v_{\gamma,i_3}\bigr)}.
+\]
+Substituting the $2$D Laplace representation \eqref{eq:double-cauchy-laplace} of $(x_{i_1}+x_{i_4})^{-1}(x_{i_2}+x_{i_3})^{-1}$ and using strict positive definiteness $G_{11}\succ 0$ yields
+\[
+  \int_0^\infty\!\!\int_0^\infty \sum_{\gamma} \mu_\gamma \,
+  \bigl\|G_{11}^{1/2}\, \xi^{(k,\gamma)}(t_1,t_2)\bigr\|_2^2 \, dt_1\,dt_2 \;=\; 0,
+\]
+where the $p$-th component of $\xi^{(k,\gamma)}(t_1,t_2)\in\C^{R_{11}}$ is
+\[
+  \xi^{(k,\gamma)}_p(t_1,t_2)
+  \;=\; \sum_{i_1,i_2=1}^d \frac{\phi_p(x_{i_1},x_{i_2},x_k)}{D_{\mathrm{arm}}(x_{i_1},x_{i_2};x_k)}
+        e^{-t_1 x_{i_1} - t_2 x_{i_2}}\, B_{k,i_1} B_{i_1,i_2} v_{\gamma,i_2}.
+\]
+By continuity in $(t_1,t_2)\in\R_{>0}^2$ and invertibility of $G_{11}^{1/2}$, we obtain $\xi^{(k,\gamma)}_p(t_1,t_2)\equiv 0$ for all $t_1,t_2>0$, all $k$, all $\gamma$, and all $p$. Grouping indices by the distinct eigenvalues $\lambda\in\sigma(A^{1/r})$ with spectral projections $P_\lambda$, uniqueness of finite exponential sums (equivalently, uniqueness of the $2$D Laplace transform) forces, for every triple of eigenvalues $(x,y,z)\in\sigma(A^{1/r})^3$, every $k\in\operatorname{ran}(P_z)$, every $\gamma$, and every $p$:
+\[
+  \phi_p(x,y,z) \, \bigl(P_z B P_x B P_y v_\gamma\bigr)_k \;=\; 0.
+\]
+Inspecting the exact basis polynomials of $K_{11}$ in our certificates (verified by \texttt{verify\_zero\_float.py} and \texttt{BMVm5OQP40.k11\_common\_zero\_locus}):
+\begin{itemize}[leftmargin=*,nosep]
+  \item For $E_{5,5}$ and $E_{1,5}$, $K_{11}$ ($3\times 3$) contains $\phi_0 = x^2 y^2 z(y-z)$ and $\phi_1 = x^2 y^2 z(x-z)$.
+  \item For $E_{2,5}$, $K_{11}$ ($9\times 9$) contains $\phi_0 = x^2 y^4 z^2(y-z)$ and $\phi_2 = x^2 y^4 z^2(x-z)$.
+\end{itemize}
+In all three cases, for $(x,y,z)\in\R_{>0}^3$, $\phi_0(x,y,z)=\phi_1(x,y,z)=0$ holds if and only if $x=y=z$. Therefore, whenever $(x,y)\ne (z,z)$, we have $P_z B P_x B P_y v_\gamma = 0$ for every eigenvector $v_\gamma$ of $B$ with $\mu_\gamma>0$, hence $P_z B P_x B P_y B = 0$. Setting $y = x \ne z$ and multiplying on the right by $P_z$ gives
+\[
+  0 \;=\; P_z B P_x B P_x B P_z \;=\; \bigl(P_z B P_x B^{1/2}\bigr)\bigl(P_z B P_x B^{1/2}\bigr)^*
+  \;\implies\; P_z B P_x B^{1/2} = 0.
+\]
+Multiplying on the right by $B^{1/2}P_z$ yields $0 = P_z B P_x B P_z = (P_z B P_x)(P_z B P_x)^*$, whence $P_z B P_x = 0$ for all $x\ne z$. Thus $B = \sum_z P_z B P_z$ commutes with $A$.
+\end{proof}
+
+\subsection{Exact Rational Quantitative Commutator Stability for \texorpdfstring{$E_{6,4}$}{E64} and \texorpdfstring{$E_{5,4}$}{E54}}
+
+\begin{theorem}[Explicit Rational Indefinite-Hermitian Commutator Bounds for $E_{6,4}$ and $E_{5,4}$]\label{thm:m4-stability}
+For every dimension $d\ge 1$, every $A=\diag(a_1,\dots,a_d)\succeq 0$, and every indefinite Hermitian matrix $B=B^*\in M_d(\C)$:
+\begin{align}
+  A_{6,4}(A,B) - \Tr\bigl((A^{3/2}B)^4\bigr)
+  &\;\ge\; \frac{1}{63} \sum_{i=1}^d a_i^2 \Biggl(\sum_{j=1}^d (a_j-a_i)^2 |B_{ij}|^2\Biggr)^2
+   \;\ge\; \frac{\lambda_{\min}(A)^2}{63\,d}\,\|[A,B]\|_F^4, \label{eq:stab64}\\
+  A_{5,4}(A,B) - \Tr\bigl((A^{5/4}B)^4\bigr)
+  &\;\ge\; \frac{1491143}{30034032} \sum_{i=1}^d a_i \Biggl(\sum_{j=1}^d (a_j-a_i)^2 |B_{ij}|^2\Biggr)^2
+   \;\ge\; \frac{\lambda_{\min}(A)}{21\,d}\,\|[A,B]\|_F^4. \label{eq:stab54}
+\end{align}
+Consequently, for $A\succ 0$ and arbitrary Hermitian $B=B^*$, equality holds in \eqref{eq:E54} or \eqref{eq:E64} if and only if $[A,B]=0$. (The constants $1/63$ and $1491143/30034032$ are the exact maximum constants extractable from the diagonal $i=k$ terms of the \texttt{w1\_sym} block of our certificates via Cauchy--Schwarz; we do not claim global optimality over all matrices.)
+\end{theorem}
+
+\begin{proof}
+Retaining only the diagonal terms $i=k$ of the \texttt{w1\_sym} block ($w_1=1$, Gram matrix $G_1\succ 0$) in \eqref{eq:m4-sos-trace} yields
+\[
+  \binom{n+3}{3}\Bigl(A_{n,4}(A,B) - \Tr\bigl((A^{n/4}B)^4\bigr)\Bigr)
+  \;\ge\; \sum_{i=1}^d \Phi_{1;i,i}^\top G_1 \Phi_{1;i,i},
+\]
+where $(\Phi_{1;i,i})_p = \sum_{j=1}^d (v_1)_p(x_i,x_j,x_i)\, |B_{ij}|^2 \in \R$.
+For any vector $c\in\Q^{R_1}$ satisfying the univariate polynomial identity
+\[
+  \sum_{p=1}^{R_1} c_p\,(v_1)_p(1,y,1) \;=\; \bigl(y^{r} - 1\bigr)^2,
+\]
+homogeneity of degree $d_\phi$ (where $d_\phi=6, r=2$ for $E_{6,4}$ and $d_\phi=10, r=4$ for $E_{5,4}$) gives
+\[
+  c^\top \Phi_{1;i,i} \;=\; x_i^{d_\phi - 2r} \sum_{j=1}^d (x_j^r - x_i^r)^2 |B_{ij}|^2
+  \;=\; a_i^{(n-4)/2} \sum_{j=1}^d (a_j - a_i)^2 |B_{ij}|^2.
+\]
+By Cauchy--Schwarz for the inner product induced by $G_1\succ 0$,
+\[
+  \Phi_{1;i,i}^\top G_1 \Phi_{1;i,i} \;\ge\; \frac{(c^\top \Phi_{1;i,i})^2}{c^\top G_1^{-1} c}
+  \;=\; \lambda(c)\, a_i^{n-4}\Biggl(\sum_{j=1}^d (a_j - a_i)^2 |B_{ij}|^2\Biggr)^2,
+  \qquad \lambda(c) := (c^\top G_1^{-1} c)^{-1}.
+\]
+Maximizing $\lambda(c)$ over the affine subspace $\{c\in\Q^{R_1} : M c = t\}$ (where $M$ encodes the $y$-monomial coefficients of $(v_1)_p(1,y,1)$ and $t$ encodes $(y^{r}-1)^2$) has the exact rational closed form $c^* = G_1 M_r^\top (M_r G_1 M_r^\top)^{-1} t_r$ (restricting to linearly independent rows $M_r$). Exact rational Gaussian elimination in \texttt{verify\_zero\_float.py} verifies $M c^* = t$ (see Appendix~\ref{app:extracts} for explicit $G_1$ and $c^*$ of $E_{6,4}$) and computes
+\begin{align*}
+  \lambda_{\max}(E_{6,4}) &= \frac{4}{3} &&\implies\; \frac{\lambda_{\max}(E_{6,4})}{\binom{9}{3}} = \frac{4}{3\cdot 84} = \frac{1}{63}, \\
+  \lambda_{\max}(E_{5,4}) &= \frac{1491143}{536322} &&\implies\; \frac{\lambda_{\max}(E_{5,4})}{\binom{8}{3}} = \frac{1491143}{30034032} > \frac{1}{21}.
+\end{align*}
+The second inequality in both \eqref{eq:stab64} and \eqref{eq:stab54} follows from $a_i \ge \lambda_{\min}(A)$ and Cauchy--Schwarz $\sum_{i=1}^d s_i^2 \ge \frac{1}{d}(\sum_{i=1}^d s_i)^2 = \frac{1}{d}\|[A,B]\|_F^4$, where $\|[A,B]\|_F^2 = \sum_{i,j=1}^d (a_j-a_i)^2 |B_{ij}|^2$.
+\end{proof}
+
+\subsection{Exact Shift Expansion and Linear Indefinite Stability \texorpdfstring{$\Psi_4\ge 0$}{Psi4 >= 0} of \texorpdfstring{$E_{5,5}$}{E55}}
+
+Decomposing $B = \lambda I + H$ ($\lambda \in \R$, $H = H^*$) in $F_{5,5}(A,B) := 126\bigl(A_{5,5}(A,B) - \Tr((AB)^5)\bigr)$ yields an exact degree-$3$ polynomial expansion in $\lambda$ (since the $\lambda^5$ and $\lambda^4$ terms vanish identically):
+\begin{equation}\label{eq:shift-exp}
+  F_{5,5}(A, \lambda I + H) \;=\; F_{5,5}(A, H) + \lambda\,\Psi_4(A,H) + \lambda^2\,\Psi_3(A,H) + \lambda^3\,\Psi_2(A,H).
+\end{equation}
+
+\begin{proposition}[Exact Shift Coefficients $\Psi_2$ and $\Psi_4$ of $E_{5,5}$]\label{prop:shift-E55}
+For every $d\ge 1$, every $A=\diag(a_1,\dots,a_d)\succeq 0$, and every \emph{indefinite} Hermitian $H=H^*\in M_d(\C)$:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item The cubic shift coefficient equals
+  \[
+    \Psi_2(A,H) \;=\; 105 \sum_{i,j=1}^d (a_i-a_j)^2(a_i+a_j)(2a_i^2+a_ia_j+2a_j^2)|H_{ij}|^2 \;\ge\; 1050\,\lambda_{\min}(A)^3\|[A,H]\|_F^2;
+  \]
+  equivalently, the normalized $\lambda^3$ coefficient in $A_{5,5}(A,\lambda I+H)-\Tr((A(\lambda I+H))^5)$ satisfies $\frac{1}{126}\Psi_2(A,H) \ge \frac{25}{3}\lambda_{\min}(A)^3\|[A,H]\|_F^2$.
+  \item $\Psi_4(A,H) \ge 0$ unconditionally for all indefinite Hermitian $H=H^*$, certified by the exact-$\Q$ three-block pure-polynomial SOS decomposition printed explicitly in Appendix~\ref{app:extracts} and archived in \texttt{cert\_Psi4\_E55\_exact\_Q.json} (sizes $[4,1,2]$, $\max\text{denom}=4$); all $3$ blocks are strictly PD and all $56$ degree-$5$ monomials are verified by \texttt{verify\_zero\_float.py} and by Lean~4.36.0 (\texttt{psi4\_exact\_poly\_identity}).
+\end{enumerate}
+\end{proposition}
+
+\section{Quadruple Independent Verification and Reproducibility}\label{sec:verification}
+
+Every theorem and certificate in this paper is backed by four independent verification pillars (all artifacts archived at \url{https://github.com/lluiseriksson/bmv-m5-oqp40-resolution} under MIT license and verified by CI):
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Zero-Float Exact-$\Q$/Exact-$\Z$ Verifier (\texttt{verify\_zero\_float.py}):} Uses only the Python standard library (\texttt{fractions.Fraction}, \texttt{json}, \texttt{math.comb}) with a built-in self-AST audit confirming \texttt{AST\_AUDIT=(0,0,0)} (zero float literals, zero \texttt{float()} calls, zero third-party numeric imports). Independently verifies all $7$ certificates: $11{,}668$ exact monomial identities in $\Z[x]$, strict rational $LDL^\top>0$ with bit-exact reconstruction $LDL^\top=G$, the $K_{11}$ zero-locus property, the exact rational commutator constants $1/63$ and $1491143/30034032$, and both exact-integer Farkas duals ($y^\top b = -15150,-696 < 0$).
+  \item \textbf{$50$-Digit Complex Matrix Verification (\texttt{verify\_mpmath\_50digit.py}):} Independent \texttt{mpmath} (\texttt{dps=50}) evaluation comparing direct word-DP matrix traces $A_{n,m}(A,B) - \Tr((A^{n/m}B)^m)$ against certificate evaluation on deterministic complex PSD matrices ($E_{5,5}, E_{1,5}, E_{2,5}$, $d=3,4$) and complex \emph{indefinite} trace-zero Hermitian matrices ($E_{5,4}, E_{6,4}$, $d=3,4$), matching to relative error $\le 6.63\times 10^{-49}$, verifying Theorem~\ref{thm:m4-stability}, and exhibiting an explicit $2\times 2$ indefinite Hermitian counterexample for $E_{5,5}$ ($A_{5,5}(A,B)-\Tr((AB)^5) = -457.8 < 0$) confirming necessity of $B\succeq 0$ at odd $m=5$.
+  \item \textbf{Automated Test Suite (\texttt{pytest -W error}):} $12/12$ tests passing in $1.15\text{ s}$ with zero warnings.
+  \item \textbf{Standalone \texttt{Init}-Only Lean~4.36.0 Mechanization (\texttt{lean/BMVm5OQP40}):} Compiles cleanly under \texttt{-DwarningAsError=true} with no external dependencies (no Mathlib) and no forbidden axioms: \texttt{AuditAxioms.lean} confirms that all $38$ audited theorems use \emph{only} $\{\texttt{propext}, \texttt{Quot.sound}\}$ (zero \texttt{Classical.choice}, zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, zero \texttt{Lean.trustCompiler}). Specifically:
+  \begin{itemize}[leftmargin=*,nosep]
+    \item \emph{All $23/23$ Gram matrices:} \texttt{strict\_pd\_of\_checkLDLT} proves $\forall v:\N\to\Z,\;0\le v^\top M v$ and $(v^\top M v=0 \Rightarrow v=0)$ for every Gram block across $E_{5,5}, E_{1,5}, E_{2,5}, E_{5,4}, E_{6,4}$, and $\Psi_4$.
+    \item \emph{All $6/6$ polynomial identities ($11{,}668$ monomials):} {\small\texttt{poly\_id\_E55}} ($2{,}416$), {\small\texttt{poly\_id\_E15}} ($2{,}266$), {\small\texttt{poly\_id\_E25}} ($6{,}346$), {\small\texttt{poly\_id\_E54}} ($419$), {\small\texttt{poly\_id\_E64}} ($165$), and {\small\texttt{psi4\_exact\_poly\_identity}} ($56$) build $\Delta_{n,m}(x^r)$ and $P_{\mathrm{all}}$ inside Lean and verify exact equality by kernel reduction (\texttt{rfl}, axioms $\subseteq\{\texttt{propext}\}$).
+    \item \emph{Structural theorems:} \texttt{schur\_product\_\allowbreak rank1\_nonneg}, \texttt{k11\_common\_\allowbreak zero\_locus}, \texttt{commutator\_\allowbreak const\_E64}, \texttt{commutator\_\allowbreak const\_E54\_gt}, \texttt{farkas\_Pcyc\_\allowbreak E55\_neg}, \texttt{farkas\_Pcyc\_\allowbreak E15\_neg}, and \texttt{oqp40\_all\_n\_plus\_m\_\allowbreak le\_10\_covered}.
+  \end{itemize}
+\end{enumerate}
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \caption{SHA-256 digests of the seven archived JSON certificates in \texttt{certificates/}.}
+  \label{tab:hashes}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Certificate file & SHA-256 digest \\
+    \midrule
+    \texttt{cert\_E55\_exact\_Q.json} & \texttt{2b2ca343f86624ce7d6f181313a6ab0893de20ebd4b95fa3924a6d91aa0ff435} \\
+    \texttt{cert\_E15\_exact\_Q.json} & \texttt{f955f0e417a399d2dad5095a693f18628c0818147dbf1e0f60ed0e1eb12fcf27} \\
+    \texttt{cert\_E25\_exact\_Q.json} & \texttt{4d7ff5d558630775dbe98eba48582dea9430302fc9e749dbdc42af24df59fa62} \\
+    \texttt{cert\_E54\_exact\_Q.json} & \texttt{9885825941f64f9a914541de551cdf62cfd78d250128114476d45e832f93ecd9} \\
+    \texttt{cert\_E64\_exact\_Q.json} & \texttt{dae8b51635a367848086876598565e7bca9abcb924f1465bb11537e269e00133} \\
+    \texttt{cert\_Psi4\_E55\_exact\_Q.json} & \texttt{17e8217868b9c066213172c82164f22aad089865815c0d40aea126aa5645e4fe} \\
+    \texttt{farkas\_Pcyc\_E55\_E15.json} & \texttt{ee97ea1d97e49459be607bd7e630a1ca9bb1b2c9055ed0798f1c20b265d00507} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Scope, Limitations, and Open Directions}\label{sec:open}
+
+We highlight three natural directions left open by the present work:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Higher $m=5$ exponents ($E_{3,5}, E_{4,5}, E_{10,5}$):} The first-order $P_{\mathrm{all}}$ ansatz settles $E_{1,5}$, $E_{2,5}$, and $E_{5,5}$, whereas numerical probes on $E_{10,5}$ at order $P_{\mathrm{all}}^1$ exhibited slow first-order convergence ($\text{rel\_res}\approx 3.7\times 10^{-4}$), leaving open whether $E_{10,5}$ requires $P_{\mathrm{all}}^2$ (analogous to the $p^*(9)=2$ jump at $m=3$ \cite{Eriksson2026m3}). Resolving $E_{3,5}$ and $E_{4,5}$ would directly establish $E_{n,5}$ for all $n\le 5$ (recall $L_{3,5}$ and $L_{4,5}$ are already proved via $E_{5,3}$ and $E_{5,4}$).
+  \item \textbf{Non-negativity of the quadratic shift term $\Psi_3(A,B)$ in \eqref{eq:shift-exp}:} Numerical optimization over $3\times 3$ complex PSD matrices ($5{,}000$ random trials plus BFGS) strongly suggests $\Psi_3(A,B)\ge 0$ for all $B\succeq 0$, which together with Theorem~\ref{thm:m5-main} and Proposition~\ref{prop:shift-E55} would immediately yield the dimension-free bound $A_{5,5}(A,B)-\Tr((AB)^5) \ge \frac{25}{3}\lambda_{\min}(A)^3\lambda_{\min}(B)^3\|[A,B]\|_F^2$. Proving $\Psi_3\ge 0$ in exact $\Q$ (e.g.\ via higher-root Cauchy kernels) remains an attractive short problem.
+  \item \textbf{Next total-degree frontier ($n+m=11$):} With $n+m\le 10$ completely resolved in all dimensions $d\ge 1$, the minimal remaining open instances of Open Quantum Problem~40 are $L_{7,4}\Leftrightarrow L_{4,7}$ and $L_{6,5}\Leftrightarrow L_{5,6}$ (total degree $11$). Our even-$r$ double-vanishing $m=4$ framework is directly applicable to $E_{7,4}$ ($r=4$, degree $28$), while $E_{6,5}$ ($r=5$) tests the next tier of our $m=5$ double-Cauchy hierarchy.
+\end{enumerate}
+
+\appendix
+\section{Explicit Hand-Checkable Certificate Extracts}\label{app:extracts}
+
+To allow direct human inspection of the key structures invoked in Theorems~\ref{thm:m5-equality}, \ref{thm:m4-stability}, and Proposition~\ref{prop:shift-E55}, we reproduce three compact exact-$\Q$ blocks verbatim from \texttt{certificates/}.
+
+\subsection{Complete Exact-\texorpdfstring{$\Q$}{Q} Certificate of \texorpdfstring{$\Psi_4(A,H)\ge 0$}{Psi4 >= 0} (Proposition~\ref{prop:shift-E55})}
+In \texttt{cert\_Psi4\_E55\_exact\_Q.json}, the degree-$5$ $4$-cycle symbol
+\[
+  K_4(x,y,z,w) \;=\; 5\sum_{\mathrm{cyc}}\bigl(h_5(x,y,z,w,w)-126\,xyzw^2\bigr)
+\]
+equals the $D_4$-sum (all $8$ symmetries of $(x,y,z,w)$) of three blocks $w_b(x,z)\,v_b(x,y,z)^\top G_b\, v_b(x,w,z)$:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \emph{Block 1} ($w_1 = x$, basis $v_1 = (x^2+xy-2y^2,\; z^2-y^2,\; yz-y^2,\; xz-y^2)^\top$):
+  \[
+    G_1 \;=\; \frac{1}{4}\begin{pmatrix}
+      58 & -40 & -211 & 45 \\
+      -40 & 96 & 352 & -95 \\
+      -211 & 352 & 1888 & -468 \\
+      45 & -95 & -468 & 200
+    \end{pmatrix},
+  \]
+  with leading principal minors of $4G_1$ equal to $58,\; 3968,\; 1972896,\; 158608233 > 0$, hence $G_1 \succ 0$.
+  \item \emph{Block 2} ($w_2 = x^3$, basis $v_2 = (x+y-2z)$): $G_2 = (8) \succ 0$.
+  \item \emph{Block 3} ($w_3 = x^2 z$, basis $v_3 = (x-y,\; z-y)^\top$): $G_3 = \diag(8,8) \succ 0$.
+\end{itemize}
+
+\subsection{Exact \texorpdfstring{$K_{11}$}{K11} Double-Cauchy Blocks of \texorpdfstring{$E_{5,5}$}{E55} and \texorpdfstring{$E_{1,5}$}{E15} (Theorem~\ref{thm:m5-equality})}
+Both \texttt{cert\_E55\_exact\_Q.json} and \texttt{cert\_E15\_exact\_Q.json} share the $3$-element $K_{11}$ polynomial basis
+\[
+  v_{11}(x,y,z) \;=\; \bigl(x^2 y^2 z(y-z),\;\; x^2 y^2 z(x-z),\;\; x^2 y^2(xy-z^2)\bigr)^\top,
+\]
+whose common zero locus in $\R_{>0}^3$ is visibly $\{x=y=z\}$. Their exact rational Gram matrices are
+\[
+  G_{11}^{(5,5)} = \frac{1}{10}\begin{pmatrix}
+    270 & 114 & -171 \\
+    114 & 67 & -84 \\
+    -171 & -84 & 141
+  \end{pmatrix},
+  \qquad
+  G_{11}^{(1,5)} = \frac{1}{50}\begin{pmatrix}
+    816 & 134 & -791 \\
+    134 & 34 & -132 \\
+    -791 & -132 & 789
+  \end{pmatrix},
+\]
+whose scaled leading principal minors are $(270,\; 5094,\; 128979) > 0$ and $(816,\; 9788,\; 214010) > 0$, certifying $G_{11}^{(5,5)} \succ 0$ and $G_{11}^{(1,5)} \succ 0$ directly by Sylvester's criterion.
+
+\subsection{Explicit Commutator Witness for \texorpdfstring{$E_{6,4}$}{E64} (\texorpdfstring{$c_{6,4} = 1/63$}{c64 = 1/63}, Theorem~\ref{thm:m4-stability})}
+In \texttt{cert\_E64\_exact\_Q.json}, evaluating the $8$-element \texttt{w1\_sym} basis at $x=z=1$ yields
+\[
+  v_1(1,y,1) \;=\; \bigl(0,\; 0,\; y^2-1,\; 2(y^2-1),\; y^4-1,\; 2(y^4-1),\; y^6-1,\; 2(y^2-1)\bigr)^\top,
+\]
+and the exact rational Gram matrix $G_1$ satisfies
+\[
+  8\,G_1 \;=\;
+  \begin{pmatrix}
+    6745 & -1918 & 3260 & -1682 & 72 & -56 & 0 & 96 \\
+    -1918 & 620 & -1092 & 580 & 4 & 0 & 0 & -38 \\
+    3260 & -1092 & 2456 & -1108 & -16 & -152 & -88 & 36 \\
+    -1682 & 580 & -1108 & 596 & 8 & 0 & 0 & -42 \\
+    72 & 4 & -16 & 8 & 264 & -124 & 0 & -4 \\
+    -56 & 0 & -152 & 0 & -124 & 120 & 36 & 16 \\
+    0 & 0 & -88 & 0 & 0 & 36 & 24 & 8 \\
+    96 & -38 & 36 & -42 & -4 & 16 & 8 & 12
+  \end{pmatrix} \;\succ\; 0.
+\]
+The exact rational vector $c^* = \frac{1}{8}(-34,\, 3,\, -10,\, -2,\, 0,\, 4,\, 0,\, -1)^\top$ satisfies
+\[
+  (c^*)^\top v_1(1,y,1)
+  = -\frac{5}{4}(y^2-1) - \frac{1}{2}(y^2-1) + (y^4-1) - \frac{1}{4}(y^2-1)
+  = (y^4-1) - 2(y^2-1) = (y^2-1)^2
+\]
+and $(c^*)^\top G_1^{-1} c^* = \frac{3}{4}$, giving $\lambda_{\max}(E_{6,4}) = \frac{4}{3}$ and $c_{6,4} = \frac{4/3}{\binom{9}{3}} = \frac{1}{63}$.
+
+\begin{thebibliography}{16}
+
+\bibitem{Araki1990}
+H.~Araki, \emph{On an inequality of Lieb and Thirring}, Lett.\ Math.\ Phys.\ \textbf{19} (1990), 167--170.
+
+\bibitem{BMV1975}
+D.~Bessis, P.~Moussa, and M.~Villani, \emph{Monotonic converging variational approximations to the functional integrals in quantum statistical mechanics}, J.\ Math.\ Phys.\ \textbf{16} (1975), 2318--2325.
+
+\bibitem{Burgdorf2011}
+S.~Burgdorf, \emph{Sums of Hermitian squares as an approach to the BMV conjecture}, Linear Multilinear Algebra \textbf{59} (2011), 1--9.
+
+\bibitem{ChaLee2026}
+M.~Cha and H.~Lee, \emph{Counterexamples to the refined Bessis--Moussa--Villani conjecture}, \texttt{arXiv:2603.19927} (2026).
+
+\bibitem{Eriksson2026m4}
+L.~Eriksson, \emph{Exact sum-of-squares proofs of H\"agele's strengthened BMV conjecture $E_{n,4}$ for arbitrary Hermitian matrices and all dimensions}, AIRR \texttt{ARR-2026-37N26CAS4X9N6TYD} (Dec.\ 2026).
+
+\bibitem{Eriksson2026m3}
+L.~Eriksson, \emph{Cauchy--Rank-1 Schur-slice proofs of H\"agele's strengthened BMV conjecture $E_{n,3}$ and Open Quantum Problem~40 ($L_{n,3}$) in all dimensions}, AIRR \texttt{ARR-2026-43X7GD1P959JRR31} (Dec.\ 2026).
+
+\bibitem{Golden1965}
+S.~Golden, \emph{Lower bounds for the Helmholtz function}, Phys.\ Rev.\ \textbf{137} (1965), B1127--B1128.
+
+\bibitem{Hagele2007}
+D.~H\"agele, \emph{Proof of the cases $p\le 7$ of the Lieb--Seiringer formulation of the Bessis--Moussa--Villani conjecture}, J.\ Stat.\ Phys.\ \textbf{127} (2007), 1167--1171.
+
+\bibitem{Hagele2026}
+D.~H\"agele, \emph{On the lower bound of the refined Bessis--Moussa--Villani conjecture: proof of the cases $S_{6,3}$ and $S_{7,3}$ for $3\times 3$ matrices}, \texttt{arXiv:2611.00129} (Oct.\ 2026).
+
+\bibitem{Hillar2007}
+C.~J.~Hillar, \emph{Advances on the Bessis--Moussa--Villani trace conjecture}, Linear Algebra Appl.\ \textbf{426} (2007), 130--142.
+
+\bibitem{KlepSchweighofer2008}
+I.~Klep and M.~Schweighofer, \emph{Sums of Hermitian squares and the BMV conjecture}, J.\ Stat.\ Phys.\ \textbf{133} (2008), 739--760.
+
+\bibitem{LiebSeiringer2004}
+E.~H.~Lieb and R.~Seiringer, \emph{Equivalent forms of the Bessis--Moussa--Villani conjecture}, J.\ Stat.\ Phys.\ \textbf{115} (2004), 185--190.
+
+\bibitem{LiebThirring1976}
+E.~H.~Lieb and W.~E.~Thirring, \emph{Inequalities for the moments of the eigenvalues of the Schr\"odinger Hamiltonian and their relation to Sobolev inequalities}, in \emph{Studies in Mathematical Physics}, Princeton Univ.\ Press (1976), 269--303.
+
+\bibitem{OQP40}
+D.~H\"agele, \emph{Open Quantum Problem~40: Refined BMV conjecture}, Open Quantum Problems collection (2024); formalized in \url{https://github.com/google-deepmind/formal-conjectures} (\texttt{OpenQuantumProblems/40.lean}).
+
+\bibitem{Stahl2013}
+H.~R.~Stahl, \emph{Proof of the BMV conjecture}, Acta Math.\ \textbf{211} (2013), 255--290.
+
+\bibitem{Thompson1965}
+C.~J.~Thompson, \emph{Inequality with applications in statistical mechanics}, J.\ Math.\ Phys.\ \textbf{6} (1965), 1812--1813.
+
+\end{thebibliography}
+
+\end{document}

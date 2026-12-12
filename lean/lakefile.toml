@@ -1,0 +1,6 @@
+name = "BMVm5OQP40"
+defaultTargets = ["BMVm5OQP40"]
+
+[[lean_lib]]
+name = "BMVm5OQP40"
+moreLeanArgs = ["-DwarningAsError=true"]
